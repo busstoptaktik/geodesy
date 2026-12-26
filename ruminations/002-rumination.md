@@ -524,7 +524,7 @@ The third and fourth dimension is ignored
 | `ellps=name` | Use ellipsoid `name` for the computations. Defaults to GRS80|
 | `grs80` | Use the GRS80 normal gravity formula|
 | `grs67` | Use the GRS67 normal gravity formula|
-| `jeffries` | Use Harold Jeffries' 1948 normal gravity formula|
+| `jeffreys` | Use Harold Jeffreys' 1948 normal gravity formula|
 | `cassinis` | Use G. Cassinis' 1930 normal gravity formula|
 | `welmec` | Use the WELMEC normal gravity formula|
 | `zero-height` | Do not apply any height correction|

@@ -46,7 +46,7 @@ pub trait Gravity: EllipsoidBase {
     #[must_use]
     fn jeffreys_gravity_1948(&self, latitude: f64) -> f64 {
         const GAMMA_A: f64 = 9.780_373;
-        const BETA_1: f64 = 5.2884e-3;
+        const BETA_1: f64 = 5.2891e-3;
         const BETA_2: f64 = 5.9e-6;
 
         let s1 = latitude.sin().powi(2);
@@ -94,7 +94,7 @@ pub trait Gravity: EllipsoidBase {
     /// ellipsoid.
     #[must_use]
     fn grs67_height_correction(&self, latitude: f64, height: f64) -> f64 {
-        ((3.0877e-6 - 4.3e-9 * latitude.sin().powi(2)) + 7.2e-13 * height) * height
+        ((3.0877e-6 - 4.3e-9 * latitude.sin().powi(2)) - 7.2e-13 * height) * height
     }
 
     /// The WELMEC method combines the latitudinal and the height correction
@@ -145,7 +145,9 @@ mod tests {
     fn jeffreys_gravity_1948() {
         let ellps = Ellipsoid::named("GRS80").unwrap();
         //assert_eq!(ellps.jeffreys_gravity_1948(45_f64.to_radians()), 10.0);
-        assert!((ellps.jeffreys_gravity_1948(45_f64.to_radians()) - 9.806176558085902) < 1e-15);
+        assert!(
+            (ellps.jeffreys_gravity_1948(45_f64.to_radians()) - 9.806179981216452).abs() < 1e-12
+        );
     }
 
     #[test]
@@ -174,8 +176,15 @@ mod tests {
     fn grs67_height_correction() {
         let ellps = Ellipsoid::named("GRS80").unwrap();
         assert!(
-            (ellps.grs67_height_correction(45_f64.to_radians(), 1000.) - 0.00308627).abs() < 1e-8
+            (ellps.grs67_height_correction(45_f64.to_radians(), 1000.) - 0.00308483).abs() < 1e-8
         );
+
+        // Compare with the rigorous normal gravity of the GRS80 level ellipsoid
+        // at 45°N, 10 km above the ellipsoid (1e-6 m/s² = 0.1 mGal)
+        let latitude = 45_f64.to_radians();
+        let gravity =
+            ellps.grs80_gravity(latitude) - ellps.grs67_height_correction(latitude, 10_000.);
+        assert!((gravity - 9.775_415_6).abs() < 1e-6);
     }
 
     #[test]
