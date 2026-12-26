@@ -122,6 +122,12 @@ mod tests {
     use float_eq::assert_float_eq;
 
     #[test]
+    fn miles() {
+        assert_eq!(get_pivot_multiplier("mi"), Some(1609.344));
+        assert_eq!(get_pivot_multiplier("kmi"), Some(1852.0));
+    }
+
+    #[test]
     fn xyz_default_units() -> Result<(), Error> {
         let mut ctx = Minimal::default();
         ctx.register_op("unitconvert", OpConstructor(new));

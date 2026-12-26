@@ -13,6 +13,10 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- `gravity`: sign of the second order term in the GRS67/GRS80 height correction
+- `gravity`: coefficient of the Jeffreys 1948 formula
+- `unitconvert`: the statute mile is now found under its PROJ name, `mi`
+
 ### Changed
 
 ### Removed
